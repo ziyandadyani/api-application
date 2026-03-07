@@ -16,7 +16,7 @@ app.post("/webhook", (req, res) => {
   if (!data || typeof data !== "string") {
     return res.status(400).json({ error: "Invalid input" });
   }
-  const sorted = data.split("").sort();
+  const sorted = data.toLowerCase().split("").sort();
 
   res.json({
     word: sorted
